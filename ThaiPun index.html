@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#1a73e8">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>ThaiPun</title>
+    
+    <link rel="apple-touch-icon" href="https://i.postimg.cc/Y0RwJDYD/FB-IMG-1772005226883-2.jpg">
+    <link rel="manifest" id="pwa-manifest">
+
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #1a73e8;
+            --secondary: #34a853;
+            --accent: #fbbc05;
+            --text-dark: #202124;
+            --text-light: #5f6368;
+            --bg-gray: #f8f9fa;
+            --white: #ffffff;
+            --shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        * { 
+            box-sizing: border-box; 
+            -webkit-tap-highlight-color: transparent;
+            font-family: 'Kanit', sans-serif;
+        }
+
+        body {
+            margin: 0; padding: 0;
+            background-color: var(--bg-gray);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: var(--white);
+            padding: 15px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo-area { display: flex; align-items: center; gap: 10px; }
+        .logo-img { width: 40px; height: 40px; border-radius: 8px; }
+        .logo-text { font-weight: 600; font-size: 1.2rem; color: var(--primary); }
+
+        /* App Container */
+        .container {
+            padding: 20px;
+            max-width: 500px;
+            margin: 0 auto;
+            padding-bottom: 100px;
+        }
+
+        /* Card System */
+        .card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .card-img { width: 100%; height: auto; display: block; background: #eee; }
+        
+        .card-content { padding: 20px; }
+        .card-title { font-size: 1.1rem; font-weight: 600; margin-bottom: 8px; color: var(--primary); }
+        .card-desc { font-size: 0.9rem; color: var(--text-light); }
+
+        /* Install Banner */
+        #install-banner {
+            background: linear-gradient(135deg, var(--primary), #0d47a1);
+            color: white;
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 20px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.3s;
+        }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-success { background: var(--secondary); color: white; }
+        .btn-outline { border: 2px solid var(--primary); color: var(--primary); background: transparent; }
+
+        /* Floating Contact */
+        .contact-bar {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 400px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            z-index: 999;
+        }
+
+        /* Badge */
+        .badge {
+            background: #e8f0fe;
+            color: var(--primary);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .card { animation: fadeIn 0.6s ease forwards; }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-area">
+            <img src="https://i.postimg.cc/Y0RwJDYD/FB-IMG-1772005226883-2.jpg" class="logo-img" alt="ThaiPun">
+            <span class="logo-text">ThaiPun</span>
+        </div>
+        <i class="fas fa-shield-alt" style="color: var(--secondary);" title="Verified System"></i>
+    </header>
+
+    <div class="container">
+        
+        <div id="install-banner">
+            <div style="font-size: 0.9rem;">ติดตั้งแอป</div>
+            <button class="btn btn-outline" id="btn-install" style="width: auto; padding: 5px 15px; border-color: white; color: white;">ติดตั้ง</button>
+        </div>
+
+        <div class="card">
+            <img src="https://i.postimg.cc/WbHWWznm/Screenshot-20260225-180753-2.jpg" class="card-img" alt="Founder">
+            <div class="card-content">
+                <span class="badge">ผู้ก่อตั้ง The Happiness Corporation</span>
+                <div class="card-title">ประธานผู้ก่อตั้ง และ สำนักงานใหญ่</div>
+                <div class="card-desc">มุ่งเน้นการสร้างโอกาสและนวัตกรรมเพื่อการเติบโตที่ยั่งยืนของสมาชิก ใน 1 ล้านคน เท่านั้น</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://i.postimg.cc/G2jPYvvM/FB-IMG-1772004694823.jpg" class="card-img" alt="Office">
+            <div class="card-content">
+                <span class="badge">HQ Location</span>
+                <div class="card-title">The Happiness Corporation 🇱🇦</div>
+                <div class="card-desc">ออฟฟิศที่ประเทศลาว, นครหลวงเวียงจันทน์ <br>ผู้ที่ตำแหน่งplatinum ขึ้นไป รายได้50,000บาท
+                
+                ต่อเดือน ด้วยระบบที่ดีที่สุด💱
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://i.postimg.cc/T2yBVwKh/FB-IMG-1772003413364.jpg" class="card-img" alt="Marketing Plan">
+            <div class="card-content">
+                <span class="badge">Business Plan</span>
+                <div class="card-title">แพ็คเกจเข้าร่วม และ สินค้าตามแผน</div>
+                <div class="card-desc">เริ่มต้นธุรกิจได้ง่ายๆ พร้อมระบบการกระจายรายได้ที่คุ้มค่าที่สุด รายได้3ช่องทาง ด้วยระบบ 4 Win</div>
+                <a href="https://happinesscorp.net/planb/" class="btn btn-outline" style="margin-top: 15px;">
+                    <i class="fas fa-shopping-cart"></i>สินค้าแผน B ช็อปเลย🥰
+                </a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://i.postimg.cc/sXGKhMTf/Screenshot-20260225-140741-2.jpg" class="card-img" alt="Development">
+            <div class="card-content">
+                <span class="badge">Roadmap #1</span>
+                <div class="card-title">การพัฒนาระบบแอพเฟส #1</div>
+                <div class="card-desc">รากฐานของระบบจัดการสมาชิกและร่วมผู้สนใจ
+                ร่วมเป็นเจ้าของ รับรายได้จากแผนการตลาด</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://i.postimg.cc/7Y91b1qh/FB-IMG-1771855053860-3.jpg" class="card-img" alt="Full Version">
+            <div class="card-content">
+                <span class="badge">Roadmap #2</span>
+                <div class="card-title">แอพสมบูรณ์แบบเฟส #2</div>
+                <div class="card-desc">ฟีเจอร์เต็มรูปแบบเพื่อการบริหารทีมงานและยอดขายแบบ Real-time. <br>
+                <h4> หลังจากสมบูรณ์แบบทุกอย่าง 🥰
+                    <br>เฟส #3 เตรียมพร้อม เข้าสู่ IPO ในอนาคต ผู้ร่วมสร้างจะได้ ครอบครองสินทรัพย์ (ถือหุ้นใหญ่) 💸</h4>
+                
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="contact-bar">
+        <a href="https://www.facebook.com/share/179hyZyngC/" class="btn btn-primary" target="_blank">
+            <i class="fab fa-facebook"></i>สนใจ ติดต่อ
+        </a>
+        <a href="https://wa.me/8562097870611" class="btn btn-success" target="_blank">
+            <i class="fab fa-whatsapp"></i> WhatsApp
+        </a>
+    </div>
+
+    <script>
+        // --- Security & Performance ---
+        // ป้องกันการลากรูปภาพ
+        document.querySelectorAll('img').forEach(img => {
+            img.addEventListener('mousedown', (e) => e.preventDefault());
+        });
+
+        // --- PWA Logic ---
+        let deferredPrompt;
+        const setupPWA = () => {
+            const manifest = {
+                "name": "ThaiPun Business App",
+                "short_name": "ThaiPun",
+                "start_url": "./",
+                "display": "standalone",
+                "background_color": "#f8f9fa",
+                "theme_color": "#1a73e8",
+                "icons": [{ 
+                    "src": "https://i.postimg.cc/wjGTWXyT/Picsart-26-02-25-17-09-29-057.png", 
+                    "sizes": "512x512", 
+                    "type": "image/jpeg" 
+                }]
+            };
+            const stringManifest = JSON.stringify(manifest);
+            const blob = new Blob([stringManifest], {type: 'application/json'});
+            document.querySelector('#pwa-manifest').setAttribute('href', URL.createObjectURL(blob));
+
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                deferredPrompt = e;
+                document.getElementById('install-banner').style.display = 'flex';
+            });
+
+            document.getElementById('btn-install').addEventListener('click', async () => {
+                if (deferredPrompt) {
+                    deferredPrompt.prompt();
+                    const { outcome } = await deferredPrompt.userChoice;
+                    if (outcome === 'accepted') {
+                        document.getElementById('install-banner').style.display = 'none';
+                    }
+                    deferredPrompt = null;
+                }
+            });
+        };
+
+        // Service Worker for Offline Support
+        if ('serviceWorker' in navigator) {
+            const swCode = `
+                const CACHE_NAME = 'thaipun-v1';
+                self.addEventListener('install', e => self.skipWaiting());
+                self.addEventListener('fetch', e => {
+                    e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
+                });
+            `;
+            const blob = new Blob([swCode], {type: 'text/javascript'});
+            navigator.serviceWorker.register(URL.createObjectURL(blob));
+        }
+
+        // Initialize App
+        document.addEventListener('DOMContentLoaded', () => {
+            setupPWA();
+            console.log("ThaiPun App System Ready...");
+        });
+    </script>
+</body>
+</html>
